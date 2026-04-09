@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>五一大促模拟复盘数据看板</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #F5F5F5; padding: 24px; color: #222; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.metric { background: #fff; border-radius: 8px; padding: 16px; }
+.metric .label { font-size: 12px; color: #888; margin-bottom: 4px; }
+.metric .value { font-size: 22px; font-weight: 600; }
+.metric .value span { font-size: 13px; font-weight: 400; }
+.metric .sub { font-size: 12px; margin-top: 2px; }
+.green { color: #2e7d32; }
+.red { color: #c62828; }
+.orange { color: #e65100; }
+.muted { color: #999; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.card { background: #fff; border-radius: 10px; padding: 16px 20px; border: 1px solid #eee; }
+.card h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.funnel-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.funnel-row .fname { width: 80px; color: #888; font-size: 13px; flex-shrink: 0; }
+.funnel-row .bar-wrap { flex: 1; position: relative; height: 28px; }
+.funnel-row .bar-target { position: absolute; top: 0; left: 0; height: 12px; background: #bbdefb; border-radius: 3px; }
+.funnel-row .bar-actual { position: absolute; top: 0; left: 0; height: 12px; border-radius: 3px; }
+.bar-ok { background: #90caf9; }
+.bar-warn { background: #ffe082; }
+.funnel-row .bar-label { position: absolute; top: 14px; left: 0; font-size: 11px; }
+.funnel-note { font-size: 11px; color: #999; margin-top: 8px; line-height: 1.5; }
+.pos-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+.pos-row:last-child { border-bottom: none; }
+.pos-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+.pos-name { width: 100px; flex-shrink: 0; }
+.pos-bar-wrap { flex: 1; }
+.pos-bar { height: 8px; border-radius: 4px; }
+.pos-gmv { width: 70px; text-align: right; color: #888; }
+.pos-cvr { width: 55px; text-align: right; }
+.chart-wrap { background: #fff; border-radius: 10px; padding: 16px 20px; border: 1px solid #eee; margin-bottom: 20px; }
+.chart-wrap h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.chart-container { position: relative; width: 100%; height: 220px; }
+.detail-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.detail-row { display: flex; justify-content: space-between; font-size: 13px; line-height: 2; }
+.detail-row .dl { color: #888; }
+.detail-sep { height: 1px; background: #f0f0f0; margin: 4px 0; }
+.detail-note { font-size: 11px; color: #999; margin-top: 8px; line-height: 1.5; }
+.legend { display: flex; gap: 16px; margin-bottom: 8px; font-size: 12px; color: #888; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.legend .sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="grid4">
+  <div class="metric">
+    <div class="label">支付间夜量（北极星）</div>
+    <div class="value">12.8<span>万</span></div>
+    <div class="sub"><span class="green">+18%</span> <span class="muted">vs 目标 +25%</span></div>
+  </div>
+  <div class="metric">
+    <div class="label">活动会场 UV</div>
+    <div class="value">486<span>万</span></div>
+    <div class="sub"><span class="green">达成 108%</span></div>
+  </div>
+  <div class="metric">
+    <div class="label">支付转化率</div>
+    <div class="value">2.63<span>%</span></div>
+    <div class="sub"><span class="red">达成 82%</span> <span class="muted">（目标3.2%）</span></div>
+  </div>
+  <div class="metric">
+    <div class="label">补贴 ROI</div>
+    <div class="value">6.2</div>
+    <div class="sub"><span class="green">达成 103%</span> <span class="muted">（目标6.0）</span></div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>转化漏斗：目标 vs 实际</h3>
+    <div class="funnel-row">
+      <span class="fname">会场曝光</span>
+      <div class="bar-wrap">
+        <div class="bar-target" style="width:92%;"></div>
+        <div class="bar-actual bar-ok" style="width:100%;"></div>
+        <div class="bar-label"><span style="color:#1565c0;">486万 / 450万目标</span></div>
+      </div>
+    </div>
+    <div class="funnel-row">
+      <span class="fname">意向 UV</span>
+      <div class="bar-wrap">
+        <div class="bar-target" style="width:60%;"></div>
+        <div class="bar-actual bar-warn" style="width:52%;"></div>
+        <div class="bar-label"><span style="color:#e65100;">234万 / 270万目标</span></div>
+      </div>
+    </div>
+    <div class="funnel-row">
+      <span class="fname">下单 UV</span>
+      <div class="bar-wrap">
+        <div class="bar-target" style="width:22%;"></div>
+        <div class="bar-actual bar-warn" style="width:17%;"></div>
+        <div class="bar-label"><span style="color:#e65100;">76万 / 99万目标</span></div>
+      </div>
+    </div>
+    <div class="funnel-row">
+      <span class="fname">支付间夜</span>
+      <div class="bar-wrap">
+        <div class="bar-target" style="width:18%;"></div>
+        <div class="bar-actual bar-warn" style="width:14%;"></div>
+        <div class="bar-label"><span style="color:#e65100;">12.8万 / 14.4万目标</span></div>
+      </div>
+    </div>
+    <div class="funnel-note">浅色=目标值 深色=实际值。瓶颈：意向UV→下单UV转化率偏低（32.5% vs 目标36.7%），会场"逛"的人多但"买"的人少</div>
+  </div>
+
+  <div class="card">
+    <h3>各位置 GMV 贡献与转化率</h3>
+    <div class="pos-row">
+      <div class="pos-dot" style="background:#D85A30;"></div>
+      <span class="pos-name">A 爆款99元</span>
+      <div class="pos-bar-wrap"><div class="pos-bar" style="background:#D85A30;width:45%;"></div></div>
+      <span class="pos-gmv">GMV 38%</span>
+      <span class="pos-cvr green">转化 4.1%</span>
+    </div>
+    <div class="pos-row">
+      <div class="pos-dot" style="background:#185FA5;"></div>
+      <span class="pos-name">B 好价精选</span>
+      <div class="pos-bar-wrap"><div class="pos-bar" style="background:#185FA5;width:35%;"></div></div>
+      <span class="pos-gmv">GMV 32%</span>
+      <span class="pos-cvr orange">转化 1.8%</span>
+    </div>
+    <div class="pos-row">
+      <div class="pos-dot" style="background:#534AB7;"></div>
+      <span class="pos-name">C 高星特惠</span>
+      <div class="pos-bar-wrap"><div class="pos-bar" style="background:#534AB7;width:25%;"></div></div>
+      <span class="pos-gmv">GMV 22%</span>
+      <span class="pos-cvr green">转化 3.5%</span>
+    </div>
+    <div class="pos-row">
+      <div class="pos-dot" style="background:#ccc;"></div>
+      <span class="pos-name" style="color:#999;">其他（底部列表）</span>
+      <div class="pos-bar-wrap"><div class="pos-bar" style="background:#ccc;width:8%;"></div></div>
+      <span class="pos-gmv">GMV 8%</span>
+      <span class="pos-cvr muted">转化 0.9%</span>
+    </div>
+    <div class="funnel-note">B位GMV占比高但转化率最低，是核心改进点。C位转化率健康但流量占比不够</div>
+  </div>
+</div>
+
+<div class="chart-wrap">
+  <h3>分日趋势：支付间夜量 vs 会场UV（4.28—5.5）</h3>
+  <div class="legend">
+    <span><span class="sq" style="background:rgba(56,138,221,0.6);"></span>支付间夜(万)</span>
+    <span><span class="sq" style="background:#D85A30;"></span>会场UV(万)</span>
+  </div>
+  <div class="chart-container">
+    <canvas id="dailyChart"></canvas>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card detail-card">
+    <h3>补贴效率分析</h3>
+    <div class="detail-row"><span class="dl">补贴总预算</span><span>180万元</span></div>
+    <div class="detail-row"><span class="dl">实际消耗</span><span>156万元（87%）</span></div>
+    <div class="detail-row"><span class="dl">补贴使用率</span><span>72%</span></div>
+    <div class="detail-row"><span class="dl">补贴带动GMV</span><span>967万元</span></div>
+    <div class="detail-row"><span class="dl">补贴 ROI</span><span class="green">6.2（目标6.0）</span></div>
+    <div class="detail-sep"></div>
+    <div class="detail-row"><span class="dl">满100减20 使用率</span><span class="green">89%</span></div>
+    <div class="detail-row"><span class="dl">满300减50 使用率</span><span class="orange">54%</span></div>
+    <div class="detail-row"><span class="dl">8折券 使用率</span><span class="red">38%</span></div>
+    <div class="detail-note">8折券使用率远低预期，因门槛不明确+适用范围窄</div>
+  </div>
+
+  <div class="card detail-card">
+    <h3>招商供给复盘</h3>
+    <div class="detail-row"><span class="dl">触达商家数</span><span>3,200家</span></div>
+    <div class="detail-row"><span class="dl">报名商家数</span><span>1,860家（58%）</span></div>
+    <div class="detail-row"><span class="dl">审核通过</span><span>1,520家（82%）</span></div>
+    <div class="detail-row"><span class="dl">活动期间关房商家</span><span class="red">87家（5.7%）</span></div>
+    <div class="detail-sep"></div>
+    <div class="detail-row"><span class="dl">A位 报名/坑位</span><span class="green">23家 / 4坑</span></div>
+    <div class="detail-row"><span class="dl">B位 报名/坑位</span><span>1,480家 / 30坑</span></div>
+    <div class="detail-row"><span class="dl">C位 邀约/确认</span><span class="orange">25家 / 8家（32%）</span></div>
+    <div class="detail-note">C位高星酒店参与率低，主因：五一本身不愁卖，让价动力不足</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('dailyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['4.28','4.29','4.30','5.1','5.2','5.3','5.4','5.5'],
+    datasets: [
+      { type:'bar', label:'支付间夜(万)', data:[1.1,1.3,1.6,2.1,2.0,1.8,1.6,1.3], backgroundColor:'rgba(56,138,221,0.6)', borderRadius:4, yAxisID:'y', order:2 },
+      { type:'line', label:'会场UV(万)', data:[42,51,63,82,78,72,58,40], borderColor:'#D85A30', backgroundColor:'transparent', tension:0.3, pointRadius:3, pointBackgroundColor:'#D85A30', yAxisID:'y1', order:1 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: { legend: { display:false } },
+    scales: {
+      x: { ticks:{color:'#888',font:{size:11}}, grid:{display:false} },
+      y: { position:'left', title:{display:true,text:'间夜(万)',color:'#888',font:{size:11}}, ticks:{color:'#888',font:{size:11}}, grid:{color:'rgba(0,0,0,0.06)'} },
+      y1: { position:'right', title:{display:true,text:'UV(万)',color:'#888',font:{size:11}}, ticks:{color:'#888',font:{size:11}}, grid:{display:false} }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
